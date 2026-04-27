@@ -1,0 +1,24 @@
+<div class="detail-panel">
+
+  <div class="detail-header">
+    <span class="detail-id">#{{ pokemon.id }}</span>
+    <span class="detail-type">{{ pokemon.type }}</span>
+  </div>
+
+  <img [src]="pokemon.imageUrl" [alt]="pokemon.name" class="detail-image" />
+
+  <div class="detail-body">
+    <h2 class="detail-name">{{ pokemon.name }}</h2>
+
+    <div class="hp-section">
+      <span>HP</span>
+      <div class="hp-bar-track">
+        <div class="hp-bar-fill" [style.width.%]="(pokemon.hp / 255) * 100"></div>
+      </div>
+      <span>{{ pokemon.hp }}</span>
+    </div>
+
+    <p class="detail-description">{{ pokemon.description }}</p>
+  </div>
+
+</div>

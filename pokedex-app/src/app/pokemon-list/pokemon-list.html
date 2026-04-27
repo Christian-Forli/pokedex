@@ -1,0 +1,27 @@
+<div class="pokedex-layout">
+
+  <div class="list-column">
+    <h1>POKÉDEX</h1>
+
+    <div class="pokemon-grid">
+      @for (pokemon of myPokemons; track pokemon.id) {
+        <div class="pokemon-card" (click)="select(pokemon)">
+          <img [src]="pokemon.imageUrl" [alt]="pokemon.name" class="card-icon" />
+          <div class="card-info">
+            <span class="card-name">{{ pokemon.name }}</span>
+            <span class="card-type">{{ pokemon.type }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="detail-column">
+    @if (selectedPokemon) {
+      <app-pokemon-detail [pokemon]="selectedPokemon" />
+    } @else {
+      <p>Seleziona un Pokémon per vedere i dettagli</p>
+    }
+  </div>
+
+</div>
